@@ -1,0 +1,7 @@
+# Minimal set for the CPU test suite (no torch, no GPU libraries). Used by .github/workflows/ci.yml.
+
+-r dev.txt
+numpy>=1.24
+pyyaml>=6.0
+matplotlib>=3.7
+networkx>=3.0

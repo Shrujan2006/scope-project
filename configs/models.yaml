@@ -1,0 +1,53 @@
+# Open-weight models used by every stream. The same pinned models are used across streams.
+#
+# `revision` must be the exact Hugging Face commit SHA (40 hex characters). It is left as
+# TODO_PIN_ON_DAY_1 on purpose: common/models.py refuses to run a main experiment with an
+# unpinned revision. Resolve the SHAs with `python tools/pin_models.py` and commit the result.
+#
+# Roles:
+#   main               default for every stream (compute-risk mitigation: standardise on 7B)
+#   secondary          optional comparison model
+#   primary_table_only reserved for the primary results table; common/models.py refuses it
+#                      unless the run is explicitly marked as a primary-table run
+#
+# Hardware notes are expectations written from general knowledge, NOT measurements. Replace
+# them with observed numbers after the first real run on the target hardware.
+
+default_model: qwen2.5-coder-7b-instruct
+primary_table_model: qwen2.5-coder-32b-instruct
+
+models:
+  qwen2.5-coder-7b-instruct:
+    hf_id: Qwen/Qwen2.5-Coder-7B-Instruct
+    revision: TODO_PIN_ON_DAY_1
+    params_b: 7.6
+    role: main
+    hardware_note: "unverified: fp16 weights are about 15 GB, so a 16 GB T4 is tight; use 4-bit (bitsandbytes) on one T4, or fp16 split over 2xT4"
+
+  qwen2.5-coder-14b-instruct:
+    hf_id: Qwen/Qwen2.5-Coder-14B-Instruct
+    revision: TODO_PIN_ON_DAY_1
+    params_b: 14.7
+    role: secondary
+    hardware_note: "unverified: 4-bit should fit one T4; fp16 needs about 30 GB (2xT4 is borderline)"
+
+  qwen2.5-coder-32b-instruct:
+    hf_id: Qwen/Qwen2.5-Coder-32B-Instruct
+    revision: TODO_PIN_ON_DAY_1
+    params_b: 32.5
+    role: primary_table_only
+    hardware_note: "unverified: probably needs 4-bit across 2xT4 or a larger GPU off Kaggle"
+
+  deepseek-coder-6.7b-instruct:
+    hf_id: deepseek-ai/deepseek-coder-6.7b-instruct
+    revision: TODO_PIN_ON_DAY_1
+    params_b: 6.7
+    role: secondary
+    hardware_note: "unverified: same footprint class as the Qwen 7B model; chosen over the MoE V2-Lite variant, which is awkward on a T4"
+
+  gpt-oss-20b:
+    hf_id: openai/gpt-oss-20b
+    revision: TODO_PIN_ON_DAY_1
+    params_b: 21.0
+    role: secondary
+    hardware_note: "unverified and risky on Kaggle: ships in MXFP4, which may not run on a T4 (no bf16, no MXFP4 kernels); plan for an off-Kaggle machine"

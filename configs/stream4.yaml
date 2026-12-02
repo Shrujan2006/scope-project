@@ -1,0 +1,10 @@
+# Stream 4 - Learning from Errors
+mode: synthetic
+model: null                # null -> registry default (7B)
+primary_table: false
+bootstrap_n: 200
+retrieval_k: 5
+alpha: 0.5                 # weight of the retrieved-residual correction in the toy predictor
+synthetic:
+  n_tasks: 100
+  n_tests: 10

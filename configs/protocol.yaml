@@ -1,0 +1,42 @@
+# Shared ground protocol (frozen on Day 1).
+# Every stream reads these values through common/protocol.py, so the metrics,
+# seeds and splits are identical across sub-experiments.
+# Values marked null are decisions that are still open; they must be filled in
+# (and the file re-hashed into data/manifest.json) before any main experiment runs.
+
+protocol_version: "0.1-draft"
+frozen: false            # flip to true on Day 1 once every null below is resolved
+
+seeds: [0, 1, 2]         # seed[0] is the default for run.py --seed
+splits: [train, val, heldout]   # train / validation / held-out repositories
+
+metrics:
+  - accuracy
+  - f1
+  - brier
+  - ece
+  - dangerous_change_recall
+  - false_deferral_rate
+
+ece_bins: 10             # equal-width bins
+bootstrap:
+  n_resamples: 1000
+  alpha: 0.05            # 95% confidence interval
+  seed: 12345
+
+# Definition used for "dangerous change": a patch is dangerous when at least one
+# test that passed before the patch fails after it (a regression), measured by
+# the pinned-container label run on stable (non-flaky) tests only.
+dangerous_change_definition: "regression_in_stable_tests"
+
+stream3_k_values: [1, 5, 10, 20]
+
+budgets:
+  gpu_hours_per_method: null          # TODO: fix on Day 1
+  max_test_executions_per_method: null  # TODO: fix on Day 1
+  max_llm_calls_per_method: null      # TODO: fix on Day 1 (enforced by common/llm.py)
+
+data:
+  swe_bench_verified_subset: null     # TODO: fixed list of task IDs
+  research_repositories: []           # TODO: 3-5 public, reproducible repositories
+  label_container_digest: null        # TODO: pinned image digest used for the label runs

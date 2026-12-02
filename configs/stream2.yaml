@@ -1,0 +1,9 @@
+# Stream 2 - Calibrated Deferral
+mode: synthetic
+model: null                # null -> registry default (7B)
+primary_table: false
+bootstrap_n: 200
+synthetic:
+  n_tasks: 60
+  n_tests: 20
+methods: [token_likelihood, self_confidence, ensemble_disagreement, graph_risk, composite_risk]

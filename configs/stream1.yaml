@@ -1,0 +1,9 @@
+# Stream 1 - Consequence Prediction
+mode: synthetic            # synthetic = CPU dry run on toy data; real = frozen labels + pinned model
+model: null                # null -> registry default (Qwen2.5-Coder 7B); 32B only for the primary table
+primary_table: false
+bootstrap_n: 200           # smaller than the protocol value, only for the dry run
+synthetic:
+  n_tasks: 30
+  n_tests: 20
+methods: [random, all_tests_affected, llm_self_review, graph, llm_forecast, hybrid]

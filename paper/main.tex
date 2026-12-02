@@ -1,0 +1,90 @@
+% SCOPE workshop paper: skeleton following the outline in docs/PLAN.md.
+% Overleaf-compatible. No venue style file yet because the venue is unconfirmed; switch the
+% document class and preamble once it is known.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% TODO: confirm the working title.
+\title{SCOPE: Consequence Prediction and Calibrated Deferral for Coding Agents\\
+  \large (working title)}
+\author{Shubhanandan T Y \\ \todo{affiliation}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{Write last. State only what the four streams measured. The full seven-layer system,
+sandboxed runtime guardrails and continual learning are future work, not contributions.}
+\end{abstract}
+
+\section{Introduction and Motivation}
+\todo{Headline claim: structured consequence prediction with calibrated deferral decides when a
+coding agent should act, investigate or escalate to a human better than LLM self-review, using
+only open-weight models.}
+\todo{Motivation and prior work from the verified literature; see \texttt{references.bib}.
+Check novelty before every explicit novelty claim.}
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item A benchmark protocol for repository-level consequence prediction with empirical
+        ground-truth labels from containerised test executions.
+  \item An evaluation of graph-based, LLM-based and hybrid predictors against LLM self-review
+        under matched compute budgets.
+  \item Calibrated deferral from composite risk and uncertainty signals.
+  \item An empirical study of learning from stored prediction errors on unseen repositories.
+\end{enumerate}
+
+\section{Conceptual Architecture}
+\todo{SCOPE vision diagram. Make clear which layers are studied here and which are future work.}
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figures/architecture.pdf}
+%   \caption{SCOPE conceptual architecture.}
+% \end{figure}
+
+\section{Experimental Setup}
+\paragraph{Data and labels.} \todo{Fixed SWE-bench Verified subset and 3--5 research
+repositories; per-commit test outcomes from a pinned container; flaky-test filtering and the
+reported label-noise rate.}
+\paragraph{Models.} \todo{Pinned open-weight models and revisions; 7B for main experiments, 32B
+for the primary table.}
+\paragraph{Splits, budgets and metrics.} \todo{Train/validation/held-out repositories; GPU-hour
+and test-execution budgets; accuracy, F1, Brier, ECE, dangerous-change recall, false-deferral
+rate; 95\% bootstrap confidence intervals with fixed seeds.}
+
+\section{Experimental Results}
+\subsection{RQ1: Consequence Prediction}
+\todo{Accuracy and F1 per method, calibration plots.}
+% TODO: the plan numbers the questions RQ1, RQ3 and RQ4; Stream 3 has no RQ number. Settle the
+% numbering before submission.
+\subsection{RQ3: Calibrated Deferral}
+\todo{Dangerous-change recall against false-deferral curves, ECE.}
+\subsection{Selective Verification}
+\todo{Failure-detection rate per test run at $k \in \{1,5,10,20\}$.}
+\subsection{RQ4: Learning from Errors}
+\todo{Held-out accuracy and calibration before and after memory; ablations.}
+
+\section{Discussion}
+\paragraph{Effective mechanisms.} \todo{}
+\paragraph{Negative results.} \todo{Report them as empirical observations.}
+\paragraph{Unverified assumptions.} \todo{}
+
+\section{Limitations and Future Directions}
+\todo{Label noise, weak open-model signals, small repository set, compute limits; the full
+seven-layer system, sandbox guardrails and continual learning as future work.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,9 @@
+# Stream 3 - Selective Verification
+mode: synthetic
+bootstrap_n: 200
+k_values: [1, 5, 10, 20]      # must match the protocol (configs/protocol.yaml)
+max_test_executions: null     # TODO: fixed budget per method, set on Day 1
+synthetic:
+  n_tasks: 60
+  n_tests: 25
+methods: [full_suite, random_k, coverage_k, recent_failed_k, info_gain_k]

@@ -1,0 +1,23 @@
+# Extra packages for Kaggle notebooks: only what the Kaggle image does not already ship.
+#
+# Do NOT pin torch, numpy, transformers or pandas here: Kaggle preinstalls a matched GPU stack
+# and pinning any of them can break it. The image changes over time; check `pip list` in a
+# fresh notebook and trim or extend this file if it drifts. Installed by every notebook's
+# step 2 (`pip install -q -r requirements/kaggle.txt`).
+
+faiss-cpu>=1.8              # stream4: nearest-neighbour index for the error memory
+tree-sitter>=0.23           # stream1: repository analysis (stdlib `ast` is used first)
+tree-sitter-python>=0.23    # stream1: Python grammar for tree-sitter
+bitsandbytes>=0.43          # 4-bit loading of 7B/14B models on one T4
+
+# Usually preinstalled, left unversioned so pip leaves an existing install alone:
+accelerate                  # device_map="auto" for transformers
+sentence-transformers       # stream4 embeddings
+networkx                    # stream1 imports it at start-up
+
+# Optional inference engine, NOT installed by default. Installing vLLM can replace Kaggle's
+# torch build, so do it in a fresh session and expect a long install:
+#   pip install vllm
+# On a T4 use dtype="half" and enforce_eager=True. If vLLM does not install or run, use the
+# transformers + bitsandbytes 4-bit path in common/llm.py (TransformersBackend), or llama.cpp
+# (pip install llama-cpp-python with a GGUF model) for a 7B model on a single T4.
