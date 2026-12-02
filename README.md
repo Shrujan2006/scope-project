@@ -133,10 +133,13 @@ table. The hardware notes there are expectations, not measurements.
 
 ## Access
 
-The GitHub repository is private while the research is unpublished. To make it public:
+The GitHub repository is public, so anyone can clone it and no token is needed to run the
+notebooks. Contributors fork it and open pull requests; add run results as a new folder under
+`stream*/results/` (real runs only; synthetic dry-run output is marked and must not be shared).
+To make it private again:
 
 ```bash
-gh repo edit --visibility public --accept-visibility-change-consequences
+gh repo edit --visibility private --accept-visibility-change-consequences
 ```
 
 ## License

@@ -2,8 +2,9 @@
 
 ## One-time setup
 
-1. **Repository access.** The repository is private, so a Kaggle notebook needs a GitHub token to
-   clone it. Create a *fine-grained personal access token* restricted to this one repository
+1. **Repository access.** The repository is public, so no token is needed to clone it and you
+   can skip steps 1-2. If it is ever made private again, a Kaggle notebook needs a GitHub token
+   to clone it: create a *fine-grained personal access token* restricted to this one repository
    with **Contents: Read-only** (add Read and write only if you want to push results back).
 2. **Store it as a Kaggle Secret.** In a notebook: *Add-ons > Secrets > Add secret*, label
    `GITHUB_TOKEN`, value = the token. Tick the secret for each notebook that needs it.
@@ -11,7 +12,6 @@
 4. **Attach the frozen data** (*Add Data*) once it exists; see
    [kaggle_dataset_upload.md](kaggle_dataset_upload.md). Not needed for the synthetic smoke test.
 
-If the repository is made public, steps 1-2 are unnecessary.
 
 ## What the notebooks do
 
