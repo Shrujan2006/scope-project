@@ -1,6 +1,6 @@
 # Stream 3 - Selective Verification
 mode: synthetic
-bootstrap_n: 200
+bootstrap_n: 200            # dry run only: smaller than the protocol value; ignored when mode is real
 k_values: [1, 5, 10, 20]      # must match the protocol (configs/protocol.yaml)
 max_test_executions: null     # TODO: fixed budget per method, set on Day 1
 synthetic:

@@ -54,7 +54,11 @@ class RunContext:
 
     @property
     def n_boot(self) -> int:
-        return int(self.config.get("bootstrap_n", self.protocol.bootstrap_n))
+        """Resamples for the CIs. A config override is honoured only in dry runs, so a real run
+        always uses the frozen protocol value."""
+        if self.synthetic:
+            return int(self.config.get("bootstrap_n", self.protocol.bootstrap_n))
+        return self.protocol.bootstrap_n
 
     def figure_path(self, name: str) -> Path:
         return self.out_dir / "figures" / name
@@ -144,7 +148,12 @@ def run_stream(
         print(f"error: {exc}")
         return 2
 
-    model = ModelSpec.synthetic() if ctx.synthetic else resolve_model(config.get("model"))
+    if ctx.synthetic:
+        model = ModelSpec.synthetic()
+    else:
+        model = resolve_model(
+            config.get("model"), primary_table=bool(config.get("primary_table", False))
+        )
     document: dict[str, Any] = {
         "stream": stream,
         "schema_version": SCHEMA_VERSION,

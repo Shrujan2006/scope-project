@@ -50,7 +50,18 @@ def test_setup_cell_clones_safely_and_last_code_cell_zips(name):
     assert "@github.com" not in setup  # the token must not be embedded in a URL
     assert "print(token" not in setup and "print(_token" not in setup
     assert "requirements/kaggle.txt" in code[1]
-    assert "zip_outputs" in code[-1]
+    last = nb["cells"][-1]  # the notebook must END with the cell that zips the results
+    assert last["cell_type"] == "code" and "zip_outputs" in "".join(last["source"])
+
+
+def test_smoke_test_uses_a_throwaway_directory_so_reruns_pass():
+    code = "".join(
+        "".join(c["source"])
+        for c in load("00_setup_and_smoke_test.ipynb")["cells"]
+        if c["cell_type"] == "code"
+    )
+    assert "tempfile.mkdtemp" in code
+    assert "computed == [0, 1, 2, 3, 4]" in code
 
 
 def test_stream_notebooks_call_their_own_stream_only():

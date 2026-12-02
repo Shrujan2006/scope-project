@@ -160,6 +160,7 @@ and set `RESTORE_FROM` in step 3.
 SMOKE_CODE = """\
 # --- 4. Smoke test: everything below runs on CPU in about a minute -----------------------------
 import importlib
+import tempfile
 
 from common.cache import Checkpoint
 from common.data import FrozenDataError, load_frozen_data
@@ -179,9 +180,12 @@ except FrozenDataError as exc:
 for key, spec in load_registry().models.items():
     print(f"{key:32s} {'pinned' if spec.pinned else 'NOT pinned (TODO_PIN_ON_DAY_1)'}")
 
+# A throwaway folder, so this check gives the same answer on every run and never touches real caches.
+scratch = Path(tempfile.mkdtemp(prefix="scope-smoke-"))
+
 # LLM cache: the second pass must be answered entirely from disk.
 spec = ModelSpec.synthetic()
-llm = CachedLLM(spec, MockBackend(), paths.cache_dir / "smoke", synthetic=True)
+llm = CachedLLM(spec, MockBackend(), scratch, synthetic=True)
 for _ in range(2):
     for i in range(3):
         llm.generate(f"prompt {i}", temperature=0.0)
@@ -189,11 +193,11 @@ assert llm.stats["cache_hits"] == 3 and llm.stats["fresh_calls"] == 3, llm.stats
 print("LLM cache:", llm.stats)
 
 # Checkpointing: a rerun must skip finished items.
-ckpt = Checkpoint(paths.cache_dir / "smoke" / "loop.jsonl")
+ckpt = Checkpoint(scratch / "loop.jsonl")
 computed = []
 ckpt.process(range(5), lambda i: (computed.append(i), {"v": i})[1], id_fn=str)
 ckpt.process(range(5), lambda i: (computed.append(i), {"v": i})[1], id_fn=str)
-assert len(computed) <= 5
+assert computed == [0, 1, 2, 3, 4], computed  # the second pass computed nothing
 print("checkpoint rows:", len(ckpt))
 
 # All four streams, synthetic mode, tiny size.
@@ -287,8 +291,8 @@ def render_all() -> dict[str, str]:
             code_cell(INSTALL_CODE),
             code_cell(_fill(ENV_CODE, SEED="0")),
             code_cell(SMOKE_CODE),
-            code_cell(SMOKE_ZIP_CODE),
             md_cell(CLOSING_MD),
+            code_cell(SMOKE_ZIP_CODE),
         ]
     )
     for stream, (filename, title) in STREAMS.items():
@@ -306,8 +310,8 @@ def render_all() -> dict[str, str]:
                 code_cell(_fill(ENV_CODE, SEED="0")),
                 code_cell(_fill(RUN_CODE, STREAM=stream)),
                 code_cell(SHOW_CODE),
-                code_cell(ZIP_CODE),
                 md_cell(CLOSING_MD),
+                code_cell(ZIP_CODE),
             ]
         )
     return {

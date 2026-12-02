@@ -2,7 +2,7 @@
 mode: synthetic
 model: null                # null -> registry default (7B)
 primary_table: false
-bootstrap_n: 200
+bootstrap_n: 200            # dry run only: smaller than the protocol value; ignored when mode is real
 retrieval_k: 5
 alpha: 0.5                 # weight of the retrieved-residual correction in the toy predictor
 synthetic:
